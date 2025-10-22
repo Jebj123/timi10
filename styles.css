@@ -1,0 +1,22 @@
+body {
+  background-color: antiquewhite;
+}
+.eldumrett {
+  background-color: aquamarine;
+}
+.hagkaup {
+  background-color: rgb(255, 145, 0);
+}
+.olis {
+  background-color: rgb(107, 255, 132);
+}
+.storkaup {
+  background-color: rgb(240, 0, 0);
+}
+.zara {
+  background-color: rgb(0, 0, 0);
+  color: white;
+}
+.bonus {
+  background-color: pink;
+}

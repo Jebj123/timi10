@@ -54,14 +54,14 @@ let employee = {
 let employee2 = {
   name: "Friðrik Sigðurðsson",
   age: 27,
-  country: "Iceland",
+  country: "Greenland",
   company: companies[getRandomInt()],
 };
 
 let employee3 = {
   name: "Helgi Bragarson",
   age: 16,
-  country: "Iceland",
+  country: "Germany",
   company: companies[getRandomInt()],
 };
 
@@ -77,9 +77,42 @@ employees.forEach((tempEmployee) =>
 // console.log(employees);
 
 //1. Print only employee names
-employees.forEach((employees) => {
-  console.log(employees.name);
+let output = document.getElementById("output");
+
+employees.forEach((tempEmployee) => {
+  const div = document.createElement("div");
+  div.id = removeIcelandicLetters(tempEmployee.name);
+  //setur classin í lowercase()
+  div.className = removeIcelandicLetters(tempEmployee.company.toLowerCase());
+  output.appendChild(div);
+  const pname = document.createElement("p");
+  pname.textContent = "Nafn: " + tempEmployee.name;
+  div.appendChild(pname);
+  const page = document.createElement("p");
+  page.textContent = "Aldur: " + tempEmployee.age;
+  div.appendChild(page);
+  const pcountry = document.createElement("p");
+  pcountry.textContent = "Land: " + tempEmployee.country;
+  div.appendChild(pcountry);
+  const pcompany = document.createElement("p");
+  pcompany.textContent = "Fyrirtæki: " + tempEmployee.company;
+  div.appendChild(pcompany);
+  const pemail = document.createElement("p");
+  pemail.textContent =
+    "Email: " +
+    getEmail(
+      tempEmployee.name.toLowerCase(),
+      tempEmployee.company.toLowerCase()
+    );
+  div.appendChild(pemail);
 });
+
+//bónus bleikur bakgrunnur
+//Hagkaup appelsínugulur
+//Olís Grænn
+//Zara svartur með hvítum stöfum
+//eldum rétt ljósgrænt
+//Stórkaup rauðan
 
 //2. Count how many employees work at each company
 let companyCounts = {};
